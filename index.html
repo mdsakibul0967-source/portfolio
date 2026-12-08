@@ -2,14 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>MD. Sakibul Islam Rafi — Portfolio</title>
 <meta name="description" content="Portfolio of MD. Sakibul Islam Rafi: developer, graphics designer, video editor and cinematographer.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MD. Sakibul Islam Rafi — Portfolio">
 <meta property="og:description" content="Developer, graphics designer, video editor and cinematographer.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="Rafi">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -18,7 +23,8 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0rem);padding-bottom:e
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f1ef;--fg:#111;--mut:#666;--card:#fff;--line:#ddd}}
 html{font-size:clamp(0.9375rem,calc(0.5625rem + .65vw),2.125rem);scroll-padding-top:env(safe-area-inset-top,0rem);scroll-behavior:smooth}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font-family:"Space Grotesk","Noto Sans Bengali","Noto Sans JP",system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+body{background:var(--bg);color:var(--fg);font-family:"Space Grotesk","Noto Sans Bengali","Noto Sans JP",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;line-height:1.6}
+html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 #glow{position:fixed;width:26.25rem;height:26.25rem;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(192,57,43,.28),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:50%;top:30%}
 header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:calc(0.875rem + env(safe-area-inset-top,0rem)) 5vw 0.875rem;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(0.625rem)}
 .logo{font-weight:700;letter-spacing:.12em}
@@ -201,6 +207,32 @@ h2::after{content:"";display:block;height:2px;width:0;background:var(--acc);marg
 .rv.in .side .chips span{opacity:1;transform:none}
 .rv.in .side .chips span:nth-child(1){transition-delay:.45s}
 .rv.in .side .chips span:nth-child(2){transition-delay:.6s}
+html,body{overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mq div{min-width:max-content}
+@media(max-width:760px),(hover:none){
+#work .vid,#work .side{transform:translateY(36px) scale(.96)}
+#glow,.aur,.fx{display:none}
+.vid{animation:none!important}
+.vid::after{display:none}
+.orbwrap{translate:none}
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+}
+@media(max-width:900px),(hover:none){
+header{backdrop-filter:none;background:var(--bg)}
+.aur{animation:none}
+.fx,#glow{display:none}
+h1::before,h1::after{display:none}
+.vl.l2{display:none}
+.vl.grain{animation:none}
+.rv.in .vid{animation:none}
+.vid::after{display:none}
+.rv h2,.rv p,.rv .card,.rv .vid,.rv .ct,.rv .side,.rv .cta{transform:translateY(28px)}
+#work .vid{transform:translateY(32px)}
+#work .side{transform:translateY(28px)}
+.mq div{will-change:transform}
+.ico,.pill{animation:none}
+.card::after{display:none}
+}
 html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] .cta,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .cta{letter-spacing:0}
 html[lang="ja"] .cta,html[lang="bn"] .cta{color:var(--fg);-webkit-text-stroke:0}
 html[lang="ja"] .mq div,html[lang="bn"] .mq div{-webkit-text-stroke:0;color:color-mix(in srgb,var(--fg) 30%,transparent)}
@@ -303,13 +335,16 @@ ja:{n_about:"自己紹介",n_skills:"スキル",n_edu:"学歴",n_contact:"連絡
 function setLang(l){
  document.documentElement.lang=l;
  document.querySelectorAll("[data-i]").forEach(function(e){var v=D[l][e.dataset.i];if(v)e.textContent=v});
- document.querySelectorAll("[data-m]").forEach(function(e){e.textContent=D[l][e.dataset.m].repeat(+e.dataset.n)});
+ window.CL=l;fillMq();
  window.CL=l;var mb=document.getElementById("mu");if(mb)mb.textContent=mb.dataset.off?D[l].snd:D[l].mute;
  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});
  try{localStorage.setItem("lang",l)}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 try{var s=localStorage.getItem("lang");if(s&&D[s])setLang(s)}catch(e){}
+function fillMq(){var L=window.CL||"en";document.querySelectorAll("[data-m]").forEach(function(e){var t=D[L][e.dataset.m];e.textContent=t.repeat(4);var u=e.scrollWidth/4||400,W=Math.max(innerWidth,screen.width||0,1200),n=Math.max(2,Math.ceil(W*2.4/u));if(n%2)n++;e.textContent=t.repeat(n)})}
+fillMq();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillMq);
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(fillMq,150)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("in",e.isIntersecting)})},{threshold:.1});
 document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
 io.observe(document.querySelector(".hero"));
@@ -318,13 +353,13 @@ addEventListener("scroll",function(){var h=document.documentElement;pr.style.tra
 var nl=[].slice.call(document.querySelectorAll("nav a"));
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)nl.forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});
 ["about","skills","work","edu","contact"].forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
-addEventListener("pointermove",function(e){var r=document.documentElement;r.style.setProperty("--ox",(e.clientX/innerWidth-.5)*2);r.style.setProperty("--oy",(e.clientY/innerHeight-.5)*2)});
+addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=document.documentElement;r.style.setProperty("--ox",(e.clientX/innerWidth-.5)*2);r.style.setProperty("--oy",(e.clientY/innerHeight-.5)*2)});
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){var cr=document.getElementById("cur"),cx=0,cy=0,tx=0,ty=0;addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;cr.style.opacity=1;cr.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button,.card,.vid")))});(function lp(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cr.style.transform="translate("+cx+"px,"+cy+"px)";requestAnimationFrame(lp)})()}
-document.querySelectorAll(".btn,.ct").forEach(function(b){b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18)+"px "+((e.clientY-r.top-r.height/2)*.25)+"px"});b.addEventListener("pointerleave",function(){b.style.translate=""})});
-document.querySelectorAll(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--cx",(e.clientX-r.left)+"px");c.style.setProperty("--cy",(e.clientY-r.top)+"px")})});
+document.querySelectorAll(".btn,.ct").forEach(function(b){b.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18)+"px "+((e.clientY-r.top-r.height/2)*.25)+"px"});b.addEventListener("pointerleave",function(){b.style.translate=""})});
+document.querySelectorAll(".card").forEach(function(c){c.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=c.getBoundingClientRect();c.style.setProperty("--cx",(e.clientX-r.left)+"px");c.style.setProperty("--cy",(e.clientY-r.top)+"px")})});
 var v=document.getElementById("vid");
 function p2(n){return ("0"+n).slice(-2)}
-v.addEventListener("pointermove",function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;v.style.setProperty("--mx",(x-.5)*2);v.style.setProperty("--my",(y-.5)*2);v.style.setProperty("--px",x*100+"%");v.style.setProperty("--py",y*100+"%")});
+v.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;v.style.setProperty("--mx",(x-.5)*2);v.style.setProperty("--my",(y-.5)*2);v.style.setProperty("--px",x*100+"%");v.style.setProperty("--py",y*100+"%")});
 v.addEventListener("pointerleave",function(){v.style.setProperty("--mx",0);v.style.setProperty("--my",0)});
 var VIDEO_SRC="",vm=document.getElementById("vm"),vp=document.getElementById("vp"),sk=document.getElementById("sk"),tm=document.getElementById("tm"),pp2=document.getElementById("pp2"),mu=document.getElementById("mu");
 function ft(s){s=Math.floor(s||0);return Math.floor(s/60)+":"+p2(s%60)}
@@ -342,7 +377,7 @@ sk.oninput=function(){if(vp.duration)vp.currentTime=sk.value/1000*vp.duration};
 mu.onclick=function(){vp.muted=!vp.muted;var d=D[window.CL||"en"];mu.dataset.off=vp.muted?"1":"";mu.textContent=vp.muted?d.snd:d.mute};
 document.getElementById("fs").onclick=function(){if(vp.requestFullscreen)vp.requestFullscreen();else if(vp.webkitEnterFullscreen)vp.webkitEnterFullscreen()};
 var g=document.getElementById("glow");
-addEventListener("pointermove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 </script>
 </body>
 </html>
